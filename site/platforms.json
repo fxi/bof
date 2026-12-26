@@ -1,0 +1,7 @@
+[
+  ["macOS", "Apple Silicon", "bof-macos-arm64.dmg"],
+  ["macOS", "Intel", "bof-macos-x64.dmg"],
+  ["Windows", "x64", "bof-windows-x64.exe"],
+  ["Linux", "x64 · AppImage", "bof-linux-x64.AppImage"],
+  ["Linux", "x64 · Debian", "bof-linux-x64.deb"]
+]

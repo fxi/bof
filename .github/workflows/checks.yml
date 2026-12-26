@@ -18,6 +18,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Test the same public downloads as Pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/downloads.mjs >> "$GITHUB_ENV"
       - run: npm test
 
   native:

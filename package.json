@@ -10,8 +10,9 @@
     "desktop:ui": "tsc -p desktop && vite build desktop",
     "site:dev": "vite site",
     "site:build": "tsc -p site && vite build site",
-    "test": "npm run desktop:ui && npm run site:build && playwright test",
-    "test:native": "npm run desktop:ui && node scripts/libraw.mjs && cargo test --release --locked --manifest-path src-tauri/Cargo.toml"
+    "test": "node --test tests/releases.test.mjs && npm run desktop:ui && npm run site:build && playwright test",
+    "test:native": "npm run desktop:ui && node scripts/libraw.mjs && cargo test --release --locked --manifest-path src-tauri/Cargo.toml",
+    "benchmark": "node scripts/benchmark/run.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "~2.12.0",

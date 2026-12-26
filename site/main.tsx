@@ -1,55 +1,9 @@
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, ArrowDownToLine, Download, Github } from 'lucide-react'
+import { Download, Github } from 'lucide-react'
 import { Demo } from './Demo'
+import { Downloads, hasDownloads, repo } from './Downloads'
+import { Performance } from './Performance'
 import './site.css'
-
-const repo = 'https://github.com/fxi/bof'
-const platforms = [
-  ['macOS', 'Apple Silicon', 'bof-macos-arm64.dmg'],
-  ['macOS', 'Intel', 'bof-macos-x64.dmg'],
-  ['Windows', 'x64', 'bof-windows-x64.exe'],
-  ['Linux', 'x64 · AppImage', 'bof-linux-x64.AppImage'],
-  ['Linux', 'x64 · Debian', 'bof-linux-x64.deb'],
-]
-const downloads: Record<string, string> = JSON.parse(import.meta.env.VITE_DOWNLOADS || '{}')
-
-const ready = platforms.some(([, , name]) => downloads[name])
-
-function Downloads() {
-  return (
-    <section id="download" aria-labelledby="get-bof">
-      <div>
-        <h2 id="get-bof">Get bof</h2>
-        <p>
-          {ready
-            ? 'Unsigned test builds. See the release notes for installation instructions.'
-            : 'Desktop builds are in review. You can build from source in the meantime.'}
-        </p>
-        <a href={repo + (ready ? '/releases/latest' : '#build-from-source')}>
-          {ready ? 'Release notes' : 'Build from source'} <ArrowUpRight />
-        </a>
-      </div>
-      <div className="platforms">
-        {platforms.map(([os, arch, name]) => {
-          const url = downloads[name]
-          return (
-            <div className="platform" key={name}>
-              <strong>{os}</strong>
-              <span>{arch}</span>
-              {url ? (
-                <a href={url} aria-label={'Download for ' + os + ' ' + arch}>
-                  Download <ArrowDownToLine />
-                </a>
-              ) : (
-                <span>Coming soon</span>
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
 
 function App() {
   return (
@@ -64,20 +18,19 @@ function App() {
             <Github /> GitHub
           </a>
           <a className="download" href="#download">
-            <Download /> {ready ? 'Download' : 'Get bof'}
+            <Download /> {hasDownloads ? 'Download' : 'Get bof'}
           </a>
         </nav>
       </header>
       <main>
         <div className="intro">
-          <h1>
-            Keep the <em>best frame.</em>
-          </h1>
+          <h1>best of frames</h1>
           <p>
-            Fly through RAW and JPEG photos with the arrow keys. Pick your favorites and transfer the
-            originals, all on your computer.
+            <strong>Fast, local photo culling.</strong> Browse RAW and JPEG files with the arrow keys.
+            Transfer your picks and their sidecars together.
           </p>
         </div>
+        <Performance />
         <Demo />
         <div className="legend">
           <span>Click a photo to try it</span>

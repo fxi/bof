@@ -1,0 +1,29 @@
+{
+  "version": "0.3.0",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "memoryGiB": 32,
+    "macOS": "26.6.2"
+  },
+  "runs": 10,
+  "files": 18,
+  "bytes": 380960340,
+  "repetitions": 56,
+  "delay": 250,
+  "firstMs": {
+    "median": 38.5,
+    "p95": 44
+  },
+  "nextMs": {
+    "median": 11,
+    "p95": 14
+  },
+  "indexMs": {
+    "median": 20.5,
+    "p95": 30
+  },
+  "metadataMs": {
+    "median": 553.5,
+    "p95": 1009
+  }
+}
