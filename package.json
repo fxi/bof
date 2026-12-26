@@ -1,0 +1,34 @@
+{
+  "name": "bof",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/libraw.mjs && tauri dev",
+    "build": "node scripts/build.mjs",
+    "desktop:dev": "vite desktop --port 5198 --strictPort",
+    "desktop:ui": "tsc -p desktop && vite build desktop",
+    "site:dev": "vite site",
+    "site:build": "tsc -p site && vite build site",
+    "test": "npm run desktop:ui && npm run site:build && playwright test",
+    "test:native": "npm run desktop:ui && node scripts/libraw.mjs && cargo test --release --locked --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "~2.12.0",
+    "exifr": "^7.1.3",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "license": "MIT"
+}

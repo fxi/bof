@@ -1,0 +1,110 @@
+[
+  {
+    "name": "frame-01.jpg",
+    "taken": "2026-12-23 15:06:14",
+    "model": "Canon EOS R7",
+    "iso": 800,
+    "shutter": 0.0002,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-02.jpg",
+    "taken": "2026-12-23 15:07:42",
+    "model": "Canon EOS R7",
+    "iso": 1600,
+    "shutter": 0.0002,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-03.jpg",
+    "taken": "2026-12-23 15:10:42",
+    "model": "Canon EOS R7",
+    "iso": 1600,
+    "shutter": 0.0002,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-04.jpg",
+    "taken": "2026-12-23 15:10:42",
+    "model": "Canon EOS R7",
+    "iso": 1600,
+    "shutter": 0.0002,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-05.jpg",
+    "taken": "2026-12-23 15:47:45",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.001,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-06.jpg",
+    "taken": "2026-12-23 15:48:06",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.001,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-07.jpg",
+    "taken": "2026-12-23 15:48:07",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.001,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-08.jpg",
+    "taken": "2026-12-23 15:48:18",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.001,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-09.jpg",
+    "taken": "2026-12-23 15:55:49",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.0003125,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-10.jpg",
+    "taken": "2026-12-23 16:16:44",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.0025,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-11.jpg",
+    "taken": "2026-12-23 16:16:45",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.003125,
+    "aperture": 9,
+    "focal": 800
+  },
+  {
+    "name": "frame-12.jpg",
+    "taken": "2026-12-23 16:16:45",
+    "model": "Canon EOS R7",
+    "iso": 3200,
+    "shutter": 0.0025,
+    "aperture": 9,
+    "focal": 800
+  }
+]

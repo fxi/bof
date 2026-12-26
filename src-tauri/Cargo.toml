@@ -1,0 +1,25 @@
+[package]
+name = "bof"
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+description = "Choose your best photos and transfer the originals"
+authors = ["fxi"]
+repository = "https://github.com/fxi/bof"
+
+[dependencies]
+anyhow = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[build-dependencies]
+cc = "1"
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+tempfile = "3"

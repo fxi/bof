@@ -1,0 +1,94 @@
+name: Desktop
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            bundles: dmg
+            name: macos-arm64
+          - os: macos-15
+            target: x86_64-apple-darwin
+            bundles: dmg
+            name: macos-x64
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+            name: windows-x64
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            bundles: deb,appimage
+            name: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2t64
+      - run: npm ci
+      - run: npm run test:native
+      - run: npm run build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --ci
+        env:
+          NO_STRIP: 'true'
+      - name: Collect and identify each installer
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          NAME: ${{ matrix.name }}
+        run: |
+          mkdir artifacts
+          bundle="src-tauri/target/$TARGET/release/bundle"
+          case "$RUNNER_OS" in
+            macOS) cp "$bundle"/dmg/bof_*.dmg "artifacts/bof-$NAME.dmg" ;;
+            Windows) cp "$bundle"/nsis/bof_*setup.exe "artifacts/bof-$NAME.exe" ;;
+            Linux)
+              cp "$bundle"/deb/bof_*.deb "artifacts/bof-$NAME.deb"
+              cp "$bundle"/appimage/bof_*.AppImage "artifacts/bof-$NAME.AppImage"
+              ;;
+          esac
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: artifacts
+          if-no-files-found: error
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: installers
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - name: Create unsigned draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version src-tauri/tauri.conf.json)"
+          test "$(find out -type f -size +0c | wc -l)" -eq 5
+          cp src-tauri/licenses/* out/
+          (cd out && sha256sum -- * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "bof $GITHUB_REF_NAME" --notes-file .github/release.md out/*
